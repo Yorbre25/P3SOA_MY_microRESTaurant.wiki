@@ -93,7 +93,7 @@ Registra a un nuevo usuario utilizando firebase auth
 - Error code 400: Missing email / Missing password / Weak password
 - Error code 500: Internal server error
 
-### Servicos ResetPassword
+### Servicio ResetPassword
 Envía un correo al usuario para cambiar su contraseña. Utiliza las funciones de firebase Auth para esto.
 #### Input
 
@@ -129,6 +129,40 @@ Se requieren permisos de administrador, por lo que la solicitud debe tener un he
 ```
 #### Error Messages
 - Error code 404: User not found
+- Error code 500: Internal server error
+
+### Servicio Validate Token
+Envía un correo al usuario para cambiar su contraseña. Utiliza las funciones de firebase Auth para esto.
+#### Input
+
+```
+{
+    "email": "email@gmail.com",
+}
+```
+#### Output
+```
+{
+ "message": "email sent"
+}
+```
+#### Error Messages
+- Error code 400: Invalid email/ Missing email
+- Error code 500: Internal server error
+
+### Servicio MakeAdmin
+Verifica la validez de un JWT
+#### Input
+header "Authorization"
+```
+#### Output
+```
+{
+    "message": "Valid token"
+}
+```
+#### Error Messages
+- Error code 401: Invalid Token
 - Error code 500: Internal server error
 
 
